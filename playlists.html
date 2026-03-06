@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Playlists — NoteVid AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="index.html" class="logo">NoteVid <span>AI</span></a>
+
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="link-icon">🎬</span> Dashboard
+      </a>
+      <a href="playlists.html" class="sidebar-link active">
+        <span class="link-icon">📚</span> My Playlists
+      </a>
+      <a href="pricing.html" class="sidebar-link">
+        <span class="link-icon">💰</span> Pricing
+      </a>
+      <a href="settings.html" class="sidebar-link">
+        <span class="link-icon">⚙️</span> Settings
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-plan">
+          <span class="plan-badge free" id="sidebarPlan">Free Plan</span>
+          <p id="sidebarUsage">2 of 3 playlists used</p>
+          <a href="pricing.html" class="upgrade-link">⚡ Upgrade to Pro</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+      <!-- Header -->
+      <div class="dashboard-header">
+        <h1>My Playlists</h1>
+        <p>All the video playlists you have saved from your notes</p>
+      </div>
+
+      <!-- Top bar -->
+      <div class="playlists-topbar">
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="🔍 Search your playlists..."
+        />
+        <a href="dashboard.html" class="btn-primary">
+          + New Playlist
+        </a>
+      </div>
+
+      <!-- Empty state (shown when no playlists exist) -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📭</div>
+        <h3>No playlists yet</h3>
+        <p>Go to the dashboard, paste your notes and generate your first video playlist!</p>
+        <a href="dashboard.html" class="btn-primary btn-large" style="margin-top: 20px; display: inline-block;">
+          ▶ Generate My First Playlist
+        </a>
+      </div>
+
+      <!-- Playlists grid -->
+      <div class="playlists-grid" id="playlistsGrid">
+        <!-- Playlist cards are added here by JavaScript -->
+      </div>
+
+    </main>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

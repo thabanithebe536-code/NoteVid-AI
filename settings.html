@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings — NoteVid AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="index.html" class="logo">NoteVid <span>AI</span></a>
+
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="link-icon">🎬</span> Dashboard
+      </a>
+      <a href="playlists.html" class="sidebar-link">
+        <span class="link-icon">📚</span> My Playlists
+      </a>
+      <a href="pricing.html" class="sidebar-link">
+        <span class="link-icon">💰</span> Pricing
+      </a>
+      <a href="settings.html" class="sidebar-link active">
+        <span class="link-icon">⚙️</span> Settings
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-plan">
+          <span class="plan-badge free" id="sidebarPlan">Free Plan</span>
+          <p id="sidebarUsage">2 of 3 playlists used</p>
+          <a href="pricing.html" class="upgrade-link">⚡ Upgrade to Pro</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+      <div class="dashboard-header">
+        <h1>Account Settings</h1>
+        <p>Manage your profile, plan and preferences</p>
+      </div>
+
+      <!-- Message box -->
+      <div class="auth-message" id="settingsMessage"></div>
+
+      <!-- PROFILE SECTION -->
+      <div class="settings-section">
+        <h3>👤 Profile</h3>
+
+        <div class="settings-card">
+          <div class="settings-info">
+            <strong>Full Name</strong>
+            <span id="displayName">Loading...</span>
+          </div>
+          <button class="btn-ghost" onclick="openEdit('name')">Edit</button>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-info">
+            <strong>Email Address</strong>
+            <span id="displayEmail">Loading...</span>
+          </div>
+          <button class="btn-ghost" onclick="openEdit('email')">Edit</button>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-info">
+            <strong>Password</strong>
+            <span>••••••••</span>
+          </div>
+          <button class="btn-ghost" onclick="openEdit('password')">
+            Change
+          </button>
+        </div>
+      </div>
+
+      <!-- EDIT FORM (hidden by default) -->
+      <div class="edit-form-card" id="editFormCard">
+        <h4 id="editFormTitle">Edit Name</h4>
+        <div class="form-group" style="margin-top: 16px;">
+          <label id="editFormLabel">New name</label>
+          <input type="text" id="editFormInput" placeholder=""/>
+        </div>
+        <div class="edit-form-actions">
+          <button class="btn-primary" onclick="saveEdit()">Save Changes</button>
+          <button class="btn-ghost" onclick="closeEdit()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- PLAN SECTION -->
+      <div class="settings-section">
+        <h3>💰 Your Plan</h3>
+
+        <div class="settings-card">
+          <div class="settings-info">
+            <strong>Current Plan</strong>
+            <span>
+              <span class="plan-badge free" id="currentPlan">Free</span>
+            </span>
+          </div>
+          <a href="pricing.html">
+            <button class="btn-primary">⚡ Upgrade</button>
+          </a>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-info">
+            <strong>Playlists Used This Month</strong>
+            <span id="playlistsUsed">2 of 3</span>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-info">
+            <strong>Next Reset Date</strong>
+            <span id="resetDate">March 1, 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREFERENCES SECTION -->
+      <div class="settings-section">
+        <h3>🎛️ Preferences</h3>
+
+        <div class="settings-card">
+          <div class="settings-info">
+            <strong>Voiceover Speed</strong>
+            <span>How fast the AI reads your scripts</span>
+          </div>
+          <select class="settings-select" id="voiceSpeed">
+            <option value="0.8">Slow</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.25">Fast</option>
+            <option value="1.5">Very Fast</option>
+          </select>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-info">
+            <strong>Voiceover Language</strong>
+            <span>Language for AI narration</span>
+          </div>
+          <select class="settings-select" id="voiceLang">
+            <option value="en-US" selected>English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="en-ZA">English (South Africa)</option>
+            <option value="fr-FR">French</option>
+            <option value="es-ES">Spanish</option>
+            <option value="de-DE">German</option>
+            <option value="pt-BR">Portuguese</option>
+            <option value="zu-ZA">Zulu</option>
+            <option value="af-ZA">Afrikaans</option>
+          </select>
+        </div>
+
+        <button
+          class="btn-primary"
+          style="margin-top: 4px;"
+          onclick="savePreferences()"
+        >
+          Save Preferences
+        </button>
+      </div>
+
+      <!-- DANGER ZONE -->
+      <div class="settings-section">
+        <h3>⚠️ Danger Zone</h3>
+
+        <div class="settings-card danger-card">
+          <div class="settings-info">
+            <strong>Log Out</strong>
+            <span>Sign out of your NoteVid AI account</span>
+          </div>
+          <button class="btn-ghost" id="logoutBtn">Log Out</button>
+        </div>
+
+        <div class="settings-card danger-card">
+          <div class="settings-info">
+            <strong>Delete Account</strong>
+            <span>Permanently delete your account and all playlists</span>
+          </div>
+          <button
+            class="btn-danger"
+            onclick="confirmDelete()"
+          >
+            Delete Account
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

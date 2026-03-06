@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — NoteVid AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- DASHBOARD LAYOUT -->
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="index.html" class="logo">NoteVid <span>AI</span></a>
+
+      <!-- Navigation Links -->
+      <a href="dashboard.html" class="sidebar-link active">
+        <span class="link-icon">🎬</span> Dashboard
+      </a>
+      <a href="playlists.html" class="sidebar-link">
+        <span class="link-icon">📚</span> My Playlists
+      </a>
+      <a href="pricing.html" class="sidebar-link">
+        <span class="link-icon">💰</span> Pricing
+      </a>
+      <a href="settings.html" class="sidebar-link">
+        <span class="link-icon">⚙️</span> Settings
+      </a>
+
+      <!-- User plan info -->
+      <div class="sidebar-bottom">
+        <div class="sidebar-plan">
+          <span class="plan-badge free" id="sidebarPlan">Free Plan</span>
+          <p id="sidebarUsage">2 of 3 playlists used</p>
+          <a href="pricing.html" class="upgrade-link">⚡ Upgrade to Pro</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+      <!-- Header -->
+      <div class="dashboard-header">
+        <h1>Generate a Video Playlist</h1>
+        <p>Paste your notes below and AI will turn them into a watchable playlist</p>
+      </div>
+
+      <!-- ERROR BOX -->
+      <div class="error-box" id="errorBox"></div>
+
+    <!-- INPUT CARD -->
+      <div class="input-card">
+
+        <!-- TABS -->
+        <div class="input-tabs">
+          <button class="input-tab active" id="pasteTab" onclick="switchInputTab('paste')">
+            📝 Paste Text
+          </button>
+          <button class="input-tab" id="uploadTab" onclick="switchInputTab('upload')">
+            📂 Upload File
+          </button>
+        </div>
+
+        <!-- TAB 1 — PASTE TEXT -->
+        <div id="pasteContent">
+          <label class="input-label">Paste your notes, textbook chapter or essay below</label>
+          <textarea
+            id="notesInput"
+            placeholder="Paste your notes, textbook chapter, or essay here...
+
+Example:
+The Water Cycle
+The water cycle describes how water moves through Earth. It starts with evaporation where the sun heats water turning it into vapor. The vapor rises and cools forming clouds through condensation. Water then falls as precipitation — rain or snow. It collects in rivers, lakes and oceans and the process starts again..."></textarea>
+
+          <div class="input-footer">
+            <span id="charCount">0 characters</span>
+            <button id="clearBtn">✕ Clear</button>
+          </div>
+        </div>
+
+        <!-- TAB 2 — FILE UPLOAD -->
+        <div id="uploadContent" style="display:none;">
+          <label class="input-label">Upload your file and we will extract the text automatically</label>
+
+          <div class="drop-zone" id="dropZone">
+            <input
+              type="file"
+              id="fileInput"
+              accept=".pdf,.doc,.docx,.ppt,.pptx,.txt"
+            />
+            <div class="drop-zone-content">
+              <span class="drop-icon">📂</span>
+              <h3 id="dropTitle">Drop your file here or click to browse</h3>
+              <p>Supports PDF, Word, PowerPoint, TXT — max 10MB</p>
+            </div>
+          </div>
+
+          <!-- File preview — shown after file is selected -->
+          <div class="file-preview" id="filePreview">
+            <div class="file-preview-info">
+              <span class="file-icon" id="fileIcon">📄</span>
+              <div>
+                <strong id="fileName">filename.pdf</strong>
+                <span id="fileSize">0 KB</span>
+              </div>
+            </div>
+            <button class="remove-file-btn" id="removeFileBtn">✕ Remove</button>
+          </div>
+
+        <!-- Extracted text preview -->
+          <div class="extracted-preview" id="extractedPreview">
+            <div class="extracted-header">
+              <span>✅ Text extracted successfully</span>
+              <span id="extractedCount">0 characters</span>
+            </div>
+            <p id="extractedSnippet"></p>
+          </div>
+
+          <!-- SECTION SELECTOR — shown for large files -->
+          <div class="section-selector" id="sectionSelector">
+
+            <div class="section-selector-header">
+              <span>📚 This is a large file</span>
+              <span id="totalSections">0 sections found</span>
+            </div>
+
+            <p class="section-selector-sub">
+              Choose which section you want to turn into a video playlist.
+              You can come back and do other sections later.
+            </p>
+
+            <!-- Section list -->
+            <div class="sections-list" id="sectionsList"></div>
+
+            <!-- Custom range option -->
+            <div class="custom-range">
+              <p class="custom-range-label">
+                Or select a custom page range:
+              </p>
+              <div class="custom-range-inputs">
+                <div class="range-input-group">
+                  <label>From page</label>
+                  <input
+                    type="number"
+                    id="pageFrom"
+                    min="1"
+                    placeholder="1"
+                  />
+                </div>
+                <span class="range-dash">—</span>
+                <div class="range-input-group">
+                  <label>To page</label>
+                  <input
+                    type="number"
+                    id="pageTo"
+                    min="1"
+                    placeholder="10"
+                  />
+                </div>
+                <button
+                  class="btn-primary"
+                  onclick="selectCustomRange()"
+                >
+                  Use This Range
+                </button>
+              </div>
+            </div>
+
+            <!-- Selected section preview -->
+            <div class="selected-section" id="selectedSection">
+              <div class="selected-section-header">
+                <span>✅ Selected:</span>
+                <strong id="selectedSectionName"></strong>
+              </div>
+              <p id="selectedSectionPreview"></p>
+            </div>
+
+          </div>
+
+    
+
+Example:
+The Water Cycle
+The water cycle describes how water moves through Earth. It starts with evaporation where the sun heats water turning it into vapor. The vapor rises and cools forming clouds through condensation. Water then falls as precipitation — rain or snow. It collects in rivers, lakes and oceans and the process starts again..."></textarea>
+
+        <div class="input-footer">
+          <span id="charCount">0 characters</span>
+          <button id="clearBtn">✕ Clear</button>
+        </div>
+      </div>
+
+     <!-- GENERATE BUTTON -->
+      <button class="generate-btn" id="generateBtn">
+        ▶ Generate My Video Content
+      </button>
+
+      <!-- GENERATE OPTIONS POPUP -->
+      <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-card" id="popupCard">
+
+          <div class="popup-header">
+            <h3>How do you want your content?</h3>
+            <button class="popup-close" id="popupClose">✕</button>
+          </div>
+
+          <p class="popup-sub">
+            Choose how NoteVid AI should structure your content
+          </p>
+
+          <!-- FORMAT CHOICE -->
+          <div class="format-options">
+
+            <div class="format-option selected" id="optionPlaylist" onclick="selectFormat('playlist')">
+              <div class="format-option-top">
+                <span class="format-icon">🎬</span>
+                <div class="format-radio" id="radioPlaylist">●</div>
+              </div>
+              <h4>Video Playlist</h4>
+              <p>Content is split into multiple short videos — one per topic. Great for studying chapter by chapter.</p>
+            </div>
+
+            <div class="format-option" id="optionLong" onclick="selectFormat('long')">
+              <div class="format-option-top">
+                <span class="format-icon">📽️</span>
+                <div class="format-radio" id="radioLong"></div>
+              </div>
+              <h4>One Long Video</h4>
+              <p>Everything combined into one continuous video. Great for a full overview before an exam.</p>
+            </div>
+
+          </div>
+
+          <!-- PLAYLIST SETTINGS -->
+          <div class="popup-settings" id="playlistSettings">
+            <label class="settings-label">
+              ⏱ Maximum minutes per video
+            </label>
+            <p class="settings-hint">
+              AI will decide how many videos to make based on your content.
+              Set a max length per video below.
+            </p>
+            <div class="minutes-selector">
+              <button class="min-btn" onclick="changeMinutes(-1)">−</button>
+              <div class="minutes-display">
+                <span id="minutesValue">5</span>
+                <span class="minutes-label">min per video</span>
+              </div>
+              <button class="min-btn" onclick="changeMinutes(1)">+</button>
+            </div>
+            <div class="minutes-scale">
+              <span>1 min</span>
+              <span>Short & focused</span>
+              <span>15 min</span>
+            </div>
+          </div>
+
+          <!-- LONG VIDEO SETTINGS -->
+          <div class="popup-settings" id="longVideoSettings" style="display:none">
+            <label class="settings-label">
+              ⏱ Total video length (minutes)
+            </label>
+            <p class="settings-hint">
+              Type how long you want the full video to be.
+              AI will pace the content to fit.
+            </p>
+            <div class="custom-length-input">
+              <input
+                type="number"
+                id="customLength"
+                min="1"
+                max="300"
+                placeholder="e.g. 45"
+              />
+              <span class="custom-length-unit">minutes</span>
+            </div>
+            <p class="custom-length-hint" id="customLengthHint"></p>
+          </div>
+
+          <!-- CONFIRM BUTTON -->
+          <button class="popup-confirm-btn" id="popupConfirmBtn">
+            ✦ Start Generating
+          </button>
+
+        </div>
+      </div>
+      <!-- PROGRESS SECTION -->
+      <div class="progress-section" id="progressSection">
+        <div class="progress-card">
+          <p class="progress-title" id="progressTitle">
+            🔍 Reading your notes...
+          </p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-sub" id="progressSub">
+            This usually takes 5 to 15 seconds
+          </p>
+        </div>
+      </div>
+
+      <!-- RESULTS SECTION -->
+      <div class="results-section" id="resultsSection">
+        <div class="results-header">
+          <h2>🎬 Your Video Playlist</h2>
+          <span class="results-badge" id="resultsBadge">0 videos</span>
+        </div>
+
+        <!-- Video cards go here -->
+        <div class="playlist" id="playlist"></div>
+
+        <!-- Save to library button -->
+        <button class="save-btn" id="saveBtn">
+          💾 Save Playlist to My Library
+        </button>
+      </div>
+
+    </main>
+  </div>
+<!-- PDF reader library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Word document reader library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+  
+</body>
+</html>

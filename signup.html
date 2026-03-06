@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up — NoteVid AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <a href="index.html" class="logo">NoteVid <span>AI</span></a>
+    <div class="nav-links">
+      <a href="login.html">Already have an account? <strong>Log In</strong></a>
+    </div>
+  </nav>
+
+  <!-- SIGNUP FORM -->
+  <div class="auth-page">
+    <div class="auth-card">
+
+      <!-- Logo inside card -->
+      <div class="auth-logo">
+        <div class="logo">NoteVid <span>AI</span></div>
+      </div>
+
+      <h2>Create your account</h2>
+      <p class="auth-sub">Free to start — no credit card needed</p>
+
+      <!-- Message box (shows errors or success) -->
+      <div class="auth-message" id="authMessage"></div>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm">
+
+        <div class="form-group">
+          <label for="fullname">Full name</label>
+          <input 
+            type="text" 
+            id="fullname" 
+            placeholder="Your full name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input 
+            type="email" 
+            id="email" 
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            placeholder="At least 8 characters"
+            required
+            minlength="8"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm password</label>
+          <input 
+            type="password" 
+            id="confirmPassword" 
+            placeholder="Repeat your password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="form-btn" id="signupBtn">
+          Create Free Account
+        </button>
+
+      </form>
+
+      <!-- Switch to login -->
+      <p class="auth-switch">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+
+      <!-- Terms -->
+      <p class="auth-switch" style="margin-top: 8px; font-size: 12px;">
+        By signing up you agree to our 
+        <a href="#">Terms of Service</a> and 
+        <a href="#">Privacy Policy</a>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

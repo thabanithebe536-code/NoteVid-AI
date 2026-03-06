@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pricing — NoteVid AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <a href="index.html" class="logo">NoteVid <span>AI</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="login.html">Log In</a>
+      <a href="signup.html" class="btn-primary">Get Started Free</a>
+    </div>
+  </nav>
+
+  <!-- PRICING HERO -->
+  <div class="pricing-hero">
+    <div class="section-label">Pricing</div>
+    <h1>Simple, student-friendly pricing</h1>
+    <p>Start free. Upgrade when you're ready. Cancel anytime.</p>
+
+    <!-- Monthly / Yearly Toggle -->
+    <div class="billing-toggle">
+      <span id="monthlyLabel" class="toggle-label active">Monthly</span>
+      <div class="toggle-switch" id="billingToggle">
+        <div class="toggle-knob" id="toggleKnob"></div>
+      </div>
+      <span id="yearlyLabel" class="toggle-label">
+        Yearly <span class="save-badge">Save 33%</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- PRICING CARDS -->
+  <div class="pricing-grid">
+
+    <!-- FREE PLAN -->
+    <div class="pricing-card">
+      <div class="pricing-plan">Free</div>
+      <div class="pricing-price" id="freePrice">
+        $0 <span>/ forever</span>
+      </div>
+      <p class="pricing-desc">
+        Perfect for trying out NoteVid AI and seeing how it works.
+      </p>
+      <ul class="pricing-features">
+        <li>3 video playlists per month</li>
+        <li>Up to 500 words per note</li>
+        <li>AI voiceover included</li>
+        <li>Basic summaries</li>
+        <li class="disabled">Save playlists to library</li>
+        <li class="disabled">Unlimited notes length</li>
+        <li class="disabled">Priority AI processing</li>
+        <li class="disabled">Download playlists</li>
+      </ul>
+      <a href="signup.html">
+        <button class="pricing-btn outline">Get Started Free</button>
+      </a>
+    </div>
+
+    <!-- PRO PLAN -->
+    <div class="pricing-card popular">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="pricing-plan">Pro</div>
+      <div class="pricing-price" id="proPrice">
+        $5 <span id="proPeriod">/ month</span>
+      </div>
+      <p class="pricing-desc">
+        For students who are serious about learning smarter every day.
+      </p>
+      <ul class="pricing-features">
+        <li>Unlimited video playlists</li>
+        <li>Unlimited notes length</li>
+        <li>AI voiceover included</li>
+        <li>Detailed summaries</li>
+        <li>Save playlists to library</li>
+        <li>Priority AI processing</li>
+        <li>Download playlists</li>
+        <li class="disabled">Team sharing</li>
+      </ul>
+      <a href="signup.html">
+        <button class="pricing-btn filled" id="proBtn">
+          Get Pro — $5/month
+        </button>
+      </a>
+    </div>
+
+    <!-- STUDENT PLAN -->
+    <div class="pricing-card">
+      <div class="pricing-plan">Student</div>
+      <div class="pricing-price" id="studentPrice">
+        $3 <span id="studentPeriod">/ month</span>
+      </div>
+      <p class="pricing-desc">
+        All Pro features at a discounted price. Just verify your student email.
+      </p>
+      <ul class="pricing-features">
+        <li>Unlimited video playlists</li>
+        <li>Unlimited notes length</li>
+        <li>AI voiceover included</li>
+        <li>Detailed summaries</li>
+        <li>Save playlists to library</li>
+        <li>Priority AI processing</li>
+        <li>Download playlists</li>
+        <li class="disabled">Team sharing</li>
+      </ul>
+      <a href="signup.html">
+        <button class="pricing-btn outline" id="studentBtn">
+          Get Student Plan — $3/month
+        </button>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- FAQ SECTION -->
+  <section class="faq-section">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Questions you might have</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is the free plan really free forever?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          Yes! The free plan never expires. You get 3 video playlists every month at no cost, no credit card needed. You only pay if you choose to upgrade.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I qualify for the Student plan?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          Simply sign up with your university or college email address (ending in .edu or .ac) and the student discount is applied automatically.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I cancel my subscription anytime?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          Absolutely. You can cancel anytime from your account settings page. You'll keep access until the end of your billing period and won't be charged again.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What types of notes can I upload?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          Right now you can paste any text directly — notes, textbook chapters, essays, study guides. We are working on PDF and Word document uploads coming soon.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How does the AI voiceover work?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          NoteVid AI uses your device's built-in text-to-speech technology to read your video scripts aloud. It works directly in your browser — no extra software needed.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">NoteVid <span>AI</span></div>
+        <p>Built for students who learn differently.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Product</h5>
+          <a href="pricing.html">Pricing</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="playlists.html">My Playlists</a>
+        </div>
+        <div class="footer-col">
+          <h5>Account</h5>
+          <a href="signup.html">Sign Up</a>
+          <a href="login.html">Log In</a>
+          <a href="settings.html">Settings</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NoteVid AI — All rights reserved</p>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
